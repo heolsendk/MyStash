@@ -1,0 +1,28 @@
+# Run on your own computer, Raspberry Pi or server:
+#   docker compose up -d                    -> http://<machine>:3000 (home network)
+#   docker compose --profile https up -d    -> also starts Caddy for HTTPS on your own domain (see Caddyfile)
+services:
+  mystash:
+    build: .
+    image: mystash:latest
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/data   # the database lives here; back up this folder
+
+  caddy:
+    image: caddy:2
+    profiles: ["https"]
+    restart: unless-stopped
+    depends_on: [mystash]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+
+volumes:
+  caddy-data:

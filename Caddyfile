@@ -1,0 +1,6 @@
+# Replace with your own domain. Point the domain's DNS (A record) at this machine first.
+# Caddy gets and renews the HTTPS certificate automatically.
+stash.example.com {
+	encode gzip
+	reverse_proxy mystash:3000
+}

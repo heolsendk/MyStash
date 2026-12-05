@@ -1,0 +1,130 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Stash design system — warm paper, ink, money green and a sharp lime accent. All colors HSL. */
+@layer base {
+  :root {
+    --background: 42 38% 95%;
+    --foreground: 160 25% 9%;
+
+    --card: 44 50% 99%;
+    --card-foreground: 160 25% 9%;
+
+    --popover: 44 50% 99%;
+    --popover-foreground: 160 25% 9%;
+
+    --primary: 158 64% 22%;
+    --primary-foreground: 74 95% 82%;
+
+    --secondary: 40 28% 89%;
+    --secondary-foreground: 160 25% 12%;
+
+    --muted: 40 24% 90%;
+    --muted-foreground: 160 8% 40%;
+
+    --accent: 74 92% 62%;
+    --accent-foreground: 160 40% 10%;
+
+    --destructive: 6 78% 52%;
+    --destructive-foreground: 40 60% 98%;
+
+    --border: 40 18% 84%;
+    --input: 40 18% 82%;
+    --ring: 158 64% 22%;
+
+    --radius: 1rem;
+
+    --ink: 160 25% 9%;
+    --ink-foreground: 44 50% 97%;
+    --coral: 12 90% 64%;
+
+    --sidebar-background: 44 50% 99%;
+    --sidebar-foreground: 160 25% 9%;
+    --sidebar-primary: 158 64% 22%;
+    --sidebar-primary-foreground: 74 95% 82%;
+    --sidebar-accent: 40 28% 89%;
+    --sidebar-accent-foreground: 160 25% 12%;
+    --sidebar-border: 40 18% 84%;
+    --sidebar-ring: 158 64% 22%;
+  }
+
+  .dark {
+    --background: 160 22% 6%;
+    --foreground: 42 30% 92%;
+
+    --card: 160 18% 9%;
+    --card-foreground: 42 30% 92%;
+
+    --popover: 160 18% 9%;
+    --popover-foreground: 42 30% 92%;
+
+    --primary: 74 92% 62%;
+    --primary-foreground: 160 40% 8%;
+
+    --secondary: 160 14% 14%;
+    --secondary-foreground: 42 30% 92%;
+
+    --muted: 160 14% 14%;
+    --muted-foreground: 160 6% 60%;
+
+    --accent: 74 92% 62%;
+    --accent-foreground: 160 40% 8%;
+
+    --destructive: 6 70% 50%;
+    --destructive-foreground: 40 60% 98%;
+
+    --border: 160 12% 18%;
+    --input: 160 12% 20%;
+    --ring: 74 92% 62%;
+
+    --ink: 160 18% 12%;
+    --ink-foreground: 42 30% 94%;
+    --coral: 12 90% 64%;
+
+    --sidebar-background: 160 18% 9%;
+    --sidebar-foreground: 42 30% 92%;
+    --sidebar-primary: 74 92% 62%;
+    --sidebar-primary-foreground: 160 40% 8%;
+    --sidebar-accent: 160 14% 14%;
+    --sidebar-accent-foreground: 42 30% 92%;
+    --sidebar-border: 160 12% 18%;
+    --sidebar-ring: 74 92% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image:
+      radial-gradient(circle at 1px 1px, hsl(var(--foreground) / 0.07) 1px, transparent 0),
+      radial-gradient(ellipse 80% 50% at 100% 0%, hsl(var(--accent) / 0.18), transparent 60%);
+    background-size: 22px 22px, 100% 100%;
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .grain {
+    background-image:
+      repeating-linear-gradient(135deg, hsl(var(--ink-foreground) / 0.035) 0 2px, transparent 2px 9px);
+  }
+}
+
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
