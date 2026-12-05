@@ -1,32 +1,35 @@
-# Fly.io config. Change "app" to a unique name before your first deploy (see DEPLOY.md).
-app = "mystash-CHANGE-ME"
-primary_region = "arn"
+# fly.toml app configuration file generated for mystash-svsspw on 2026-12-05T21:11:47Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'mystash-svsspw'
+primary_region = 'iad'
 
 [build]
-
 [env]
-  NODE_ENV = "production"
-  DATABASE_PATH = "/data/mystash.db"
+  DATABASE_PATH = '/data/mystash.db'
+  NODE_ENV = 'production'
 
 [[mounts]]
-  source = "mystash_data"
-  destination = "/data"
+  source = 'mystash_data'
+  destination = '/data'
 
 [http_service]
-  internal_port = 3000
+  internal_port = 8080
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
 
   [[http_service.checks]]
-    grace_period = "10s"
-    interval = "30s"
-    method = "GET"
-    timeout = "5s"
-    path = "/health"
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '10s'
+    method = 'GET'
+    path = '/health'
 
 [[vm]]
-  memory = "256mb"
-  cpu_kind = "shared"
+  memory = '256mb'
+  cpu_kind = 'shared'
   cpus = 1
